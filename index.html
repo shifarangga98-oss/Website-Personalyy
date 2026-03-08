@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Website </title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI;
+}
+
+body{
+display:flex;
+min-height:100vh;
+background:linear-gradient(120deg,#eef4ff,#dce8ff,#f6f9ff);
+overflow-x:hidden;
+}
+
+/* background particles */
+
+body::before{
+content:"";
+position:fixed;
+width:200%;
+height:200%;
+background-image:radial-gradient(#9bbcff 1px, transparent 1px);
+background-size:50px 50px;
+animation:moveBg 60s linear infinite;
+opacity:0.3;
+}
+
+@keyframes moveBg{
+0%{transform:translate(0,0)}
+100%{transform:translate(-200px,-200px)}
+}
+
+/* sidebar */
+
+.sidebar{
+width:240px;
+height:100vh;
+background:rgba(255,255,255,0.7);
+backdrop-filter:blur(12px);
+padding:30px 20px;
+position:fixed;
+box-shadow:0 0 25px rgba(0,0,0,0.1);
+}
+
+.sidebar h2{
+text-align:center;
+color:#3a6cff;
+margin-bottom:30px;
+}
+
+.menu{
+list-style:none;
+}
+
+.menu li{
+padding:14px;
+margin:10px 0;
+border-radius:12px;
+cursor:pointer;
+transition:.3s;
+}
+
+.menu li:hover{
+background:#dbe6ff;
+transform:translateX(6px);
+}
+
+/* content */
+
+.content{
+margin-left:240px;
+flex:1;
+}
+
+/* section */
+
+.section{
+display:none;
+padding:70px;
+min-height:100vh;
+animation:fade .4s;
+}
+
+.section.active{
+display:block;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(20px)}
+to{opacity:1}
+}
+
+/* section colors */
+
+.home{
+background:linear-gradient(135deg,#f5f9ff,#e2ecff);
+}
+
+.about{
+background:linear-gradient(135deg,#f7fbff,#e6efff);
+}
+
+.achievement{
+background:linear-gradient(135deg,#eef4ff,#dae6ff);
+}
+
+.hobby{
+background:linear-gradient(135deg,#f5f9ff,#e3ebff);
+}
+
+.music{
+background:linear-gradient(135deg,#f7fbff,#e8f0ff);
+}
+
+.film{
+background:linear-gradient(135deg,#edf3ff,#dde8ff);
+}
+
+/* cards */
+
+.photo-card{
+display:flex;
+flex-direction:column;
+align-items:center;
+background:rgba(255,255,255,0.7);
+backdrop-filter:blur(10px);
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 10px 25px rgba(0,0,0,0.1);
+margin:20px auto;
+transition:.4s;
+width:250px;
+}
+
+.photo-card img{
+width:100%;
+height:250px;
+object-fit:cover;
+}
+
+.photo-card:hover{
+transform:scale(1.05);
+box-shadow:0 0 25px rgba(100,140,255,0.6);
+}
+
+/* grid */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:25px;
+justify-items:center;
+margin-top:30px;
+}
+
+/* text box */
+
+.text-box{
+background:rgba(255,255,255,0.7);
+padding:20px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+margin-top:20px;
+line-height:1.6;
+}
+
+/* description */
+
+.photo-desc{
+background:rgba(255,255,255,0.8);
+padding:12px;
+border-radius:10px;
+text-align:center;
+box-shadow:0 5px 10px rgba(0,0,0,0.1);
+font-size:14px;
+}
+
+/* film video background */
+
+.film-bg{
+position:relative;
+height:80vh;
+overflow:hidden;
+border-radius:20px;
+}
+
+.film-bg video{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+object-fit:cover;
+filter:brightness(0.5);
+}
+
+.film-content{
+position:relative;
+z-index:2;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100%;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2>My Profile</h2>
+
+<ul class="menu">
+<li onclick="showSection('home')">Home</li>
+<li onclick="showSection('about')">About</li>
+<li onclick="showSection('achievement')">Achievement</li>
+<li onclick="showSection('hobby')">Hobby</li>
+<li onclick="showSection('music')">Music</li>
+<li onclick="showSection('film')">Favorite Film</li>
+</ul>
+
+</div>
+
+<div class="content">
+
+<!-- HOME -->
+
+<div class="section home active" id="home">
+
+<h1>Hello Everyone</h1>
+
+<div class="text-box">
+Halo semuanya  
+saya Riski Isromi Nin Age biasa dipanggil Kikim oleh teman teman saya,saya bersekolah di SMAN 1 Kalianda
+</div>
+
+</div>
+
+<!-- ABOUT -->
+
+<div class="section about" id="about">
+
+<h1>About Me</h1>
+
+<div class="photo-card">
+<img src="jjj.jpeg">
+</div>
+
+<div class="text-box">
+saya riski isromi lahir di kota baru saya hytam dan ganteng (banget mirip jepri Nicol) ,hobi saya gambar dan ngegame , cita cita gaada cita cita (yang penting kerja) , opsional aku pengen jadi CEO pempek biar bisa makan pempek.
+</div>
+
+</div>
+
+<!-- ACHIEVEMENT -->
+
+<div class="section achievement" id="achievement">
+
+<h1>Achievement</h1>
+
+<div class="photo-card">
+<img src="KI.jpeg">
+</div>
+
+<div class="photo-desc">
+Saya pernah mengikuti turnamen pertandingan game online yaitu Mobile Legend. dan saya meraih Juara pertama.
+</div>
+
+</div>
+
+<!-- HOBBY -->
+
+<div class="section hobby" id="hobby">
+
+<h1>My Hobby</h1>
+
+<div class="grid">
+
+<div class="photo-card"><img src="WTH.jpeg"></div>
+<div class="photo-card"><img src="Sketches.jpg"></div>
+
+</div>
+
+<div class="grid">
+
+<div class="photo-desc">Saya suka bermain game saat waktu luang.</div>
+<div class="photo-desc">Saya suka menggambar, karena membuat saya tenang</div>
+
+</div>
+
+</div>
+
+<!-- MUSIC -->
+
+<div class="section music" id="music">
+
+<h1>Favorite Music</h1>
+
+<div class="grid" style="grid-template-columns:repeat(2,1fr);">
+
+<div class="photo-card" style="width:320px;">
+<img src="SONG.jpeg">
+<div class="photo-desc">
+<b>When the Sun Hits</b><br>
+lagu ini enak di denger kaya nenangin aja dari semua masalah masalah
+</div>
+</div>
+
+<div class="photo-card" style="width:320px;">
+<img src="SONG 2.jpeg">
+<div class="photo-desc">
+<b>"Nuts" </b><br>
+Menggambarkan keinginan untuk melarikan diri, hubungan intens, dan kenangan masa lalu.
+</div>
+</div>
+
+</div>
+
+</div>
+
+<!-- FAVORITE FILM -->
+
+<div class="section film" id="film">
+
+<h1>Favorite Film</h1>
+
+<div class="film-content">
+
+<div class="photo-card" style="width:320px;">
+
+<img src="download.jpg">
+
+<div class="photo-desc">
+Nacho Varga berkembang dari anggota kartel yang hanya ingin bertahan hidup menjadi karakter tragis yang berusaha melindungi keluarganya dan melawan sistem kartel, menunjukkan bahwa dia sebenarnya memiliki hati nurani.
+Film favorit saya karena memiliki cerita yang menarik, visual yang keren, dan karakter yang kuat. Film ini memberikan banyak pesan tentang perjuangan dan keberanian.
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function showSection(id){
+
+document.querySelectorAll(".section").forEach(sec=>{
+sec.classList.remove("active")
+})
+
+document.getElementById(id).classList.add("active")
+
+}
+
+</script>
+
+</body>
+</html>
